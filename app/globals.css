@@ -38,3 +38,20 @@ body {
 .label {
   @apply mb-2 block text-sm font-medium text-slate-700;
 }
+
+/* Print-friendly styles */
+@media print {
+  header, .print\\:hidden, aside, nav, button {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+}

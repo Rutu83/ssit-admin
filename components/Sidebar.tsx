@@ -2,15 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, CalendarDays, Home, LogOut, Rows3, UploadCloud, Users } from "lucide-react";
+import {
+  BarChart3,
+  CalendarDays,
+  Home,
+  LogOut,
+  MapPin,
+  Rows3,
+  Sparkles,
+  UploadCloud,
+  Users,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
 const items = [
   { href: "/dashboard", label: "Dashboard", icon: Home },
+  { href: "/upload/smart", label: "Smart Upload", icon: Sparkles },
   { href: "/upload/students", label: "Upload Students", icon: Users },
   { href: "/upload/timetable", label: "Upload Timetable", icon: CalendarDays },
   { href: "/upload/seating", label: "Upload Seating", icon: UploadCloud },
-  { href: "/uploads", label: "Upload History", icon: Rows3 }
+  { href: "/timetable", label: "Master Timetable", icon: CalendarDays },
+  { href: "/seating", label: "Seating Review", icon: MapPin },
+  { href: "/students", label: "Student Lookup", icon: Users },
+  { href: "/uploads", label: "Upload History", icon: Rows3 },
 ];
 
 export function Sidebar() {
@@ -28,7 +42,7 @@ export function Sidebar() {
         <h1 className="mt-2 text-xl font-bold text-slate-900">Admin Panel</h1>
       </div>
 
-      <nav className="mt-8 space-y-2">
+      <nav className="mt-8 space-y-1 overflow-y-auto">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === item.href;
@@ -36,7 +50,7 @@ export function Sidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition ${
+              className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
                 isActive
                   ? "bg-brand-50 text-brand-700"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
