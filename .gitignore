@@ -1,0 +1,44 @@
+# Node.js
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Next.js
+.next/
+
+# Misc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Public samples
+public/samples/
+
+# VS Code
+.vscode/
+
+# Coverage
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Others
+*.swp
+*.swo
